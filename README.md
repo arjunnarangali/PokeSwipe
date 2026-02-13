@@ -1,97 +1,119 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# PokéSwipe ⚡️🃏
 
-# Getting Started
+A Tinder-style Pokémon discovery application built with **React Native** and **TypeScript**. Swipe right to build your dream team!
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## 📱 Features
 
-## Step 1: Start Metro
+- **Swipe Interface**: Smooth, gesture-based interactions to Like (Right) or Dislike (Left) Pokémon.
+- **Infinite Discovery**: Infinite scrolling pagination that automatically loads new Pokémon as you swipe.
+- **Favorites Collection**: A dedicated "Liked" screen to view your collected Pokémon in a grid layout.
+- **Persistent Storage**: Your likes and history are saved locally using `AsyncStorage`, so you never lose your team.
+- **Dynamic Theming**: Full support for **Light** and **Dark** modes with a custom hand-drawn aesthetic.
+- **Smooth Animations**: High-performance animations using `react-native-reanimated` (Card swiping, stack effects, spring physics).
+- **Custom UI**: Unique hand-drawn design language with custom fonts and SVG assets.
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## � Screenshots
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+| Light Mode ☀️ | Dark Mode 🌙 |
+|:---:|:---:|
+| <img src="screenshots/welcome_light.png" width="300" alt="Welcome Screen Light" /> | <img src="screenshots/welcome_dark.png" width="300" alt="Welcome Screen Dark" /> |
+| **Welcome Screen** | **Welcome Screen** |
+| <img src="screenshots/swipe_light.png" width="300" alt="Swipe Screen Light" /> | <img src="screenshots/swipe_dark.png" width="300" alt="Swipe Screen Dark" /> |
+| **Swipe Interface** | **Swipe Interface** |
+| <img src="screenshots/liked_light.png" width="300" alt="Liked Screen Light" /> | <img src="screenshots/liked_dark.png" width="300" alt="Liked Screen Dark" /> |
+| **Favorites Collection** | **Favorites Collection** |
 
-```sh
-# Using npm
-npm start
+> **Note**: To update these screenshots, save your images in the `screenshots/` folder with the filenames specified above.
 
-# OR using Yarn
-yarn start
+## �🛠 Tech Stack
+
+- **Framework**: React Native (0.84)
+- **Language**: TypeScript
+- **Navigation**: React Navigation (Native Stack)
+- **State Management**: React Context API
+- **Animations**: React Native Reanimated 3
+- **Gestures**: React Native Gesture Handler
+- **Persistence**: @react-native-async-storage/async-storage
+- **Networking**: Fetch API (Custom wrapper)
+- **Assets**: React Native SVG
+
+## 📂 Project Structure
+
+The project follows a scalable, feature-based directory structure inside `src/`:
+
+```
+src/
+├── api/            # API service functions (PokeAPI integration)
+├── assets/         # Static assets (Fonts, Images)
+├── components/     # Reusable UI components
+│   ├── PokemonCard.tsx   # Core swipeable card component
+│   ├── ThemeToggle.tsx   # Light/Dark mode switcher
+│   └── TypeBadge.tsx     # Pokemon type indicators
+├── context/        # Global State Providers
+│   ├── PokemonContext.tsx # Manages Liked/Seen state & persistence
+│   └── ThemeContext.tsx   # Manages App Theme state
+├── hooks/          # Custom React Hooks
+│   └── useTheme.ts        # Helper to access theme tokens
+├── screens/        # Main Application Screens
+│   ├── WelcomeScreen.tsx  # Landing/Tutorial screen
+│   ├── SwipeScreen.tsx    # Main swiping interface
+│   └── LikedScreen.tsx    # Grid view of favorites
+├── theme/          # Design System
+│   ├── colors.ts          # Color palettes for Light/Dark modes
+│   └── typography.ts      # Font configurations
+└── types/          # TypeScript interfaces & definitions
 ```
 
-## Step 2: Build and run your app
+## 🚀 Key Implementation Details
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+### 1. Swipe Logic & Animations
+The core swiping mechanic is implemented in `PokemonCard.tsx` using `react-native-gesture-handler` and `react-native-reanimated`.
+- **Gesture Handling**: Tracks the user's finger movement (translation).
+- **Interpolation**: Maps the horizontal drag distance to card rotation (swiping right tilts right).
+- **Physics**: Uses `withSpring` for natural snap-back or fly-off animations.
+- **Stack Effect**: Background layers are rendered behind the main card to simulate a physical deck depth.
 
-### Android
+### 2. State Management (Context API)
+- **PokemonContext**: Acts as the single source of truth for user data. It wraps `AsyncStorage` operations, ensuring that `likedPokemon` and `seenIds` are loaded on startup and saved automatically on changes.
+- **ThemeContext**: Provides the current theme object (`colors`, `isDark`) to all components, allowing for instant toggle between modes without reloading.
 
-```sh
-# Using npm
-npm run android
+### 3. Infinite Pagination
+- The `SwipeScreen` manages a queue of Pokémon.
+- When the user swipes through cards, the app checks the remaining count.
+- If the queue is low, it triggers `fetchPokemonList` to grab the next batch of 5 Pokémon, ensuring an endless stream without blocking the UI.
 
-# OR using Yarn
-yarn android
-```
+### 4. API Integration
+- Uses the public **PokeAPI** (v2).
+- `fetchPokemonList` handles fetching a list of results and then performs parallel requests to get detailed data (Images, Types, Abilities) for each Pokémon.
 
-### iOS
+## 🏃‍♂️ How to Run
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+1. **Install Dependencies**:
+   ```bash
+   npm install
+   ```
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+2. **Install iOS Pods** (macOS only):
+   ```bash
+   cd ios && pod install && cd ..
+   ```
 
-```sh
-bundle install
-```
+3. **Start Metro Bundler**:
+   ```bash
+   npm start
+   ```
 
-Then, and every time you update your native dependencies, run:
+4. **Run on Simulator/Device**:
+   - iOS: `npm run ios`
+   - Android: `npm run android`
 
-```sh
-bundle exec pod install
-```
+## 🎨 Theming
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+The app uses a defined color palette in `src/theme/colors.ts`.
+- **Warm Colors**: Used for Types (Yellow/Orange)
+- **Cool Colors**: Used for Abilities (Cyan/Blue)
+- **Accent**: Pink for Hearts/Likes
+- **Backgrounds**: Adaptive based on system theme or user toggle.
 
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
-```
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+---
+*Built with ❤️ for Pokemon Fans.*
