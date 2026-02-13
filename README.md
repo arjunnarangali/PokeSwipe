@@ -12,18 +12,18 @@ A Tinder-style Pokémon discovery application built with **React Native** and **
 - **Smooth Animations**: High-performance animations using `react-native-reanimated` (Card swiping, stack effects, spring physics).
 - **Custom UI**: Unique hand-drawn design language with custom fonts and SVG assets.
 
-## � Screenshots
+## 📸 Screenshots
 
 | Light Mode ☀️ | Dark Mode 🌙 |
 |:---:|:---:|
-| <img src="screenshots/welcome_light.png" width="300" alt="Welcome Screen Light" /> | <img src="screenshots/welcome_dark.png" width="300" alt="Welcome Screen Dark" /> |
+| <img src="screenshot/welcome_light.png" width="300" alt="Welcome Screen Light" /> | <img src="screenshot/welcome_dark.png" width="300" alt="Welcome Screen Dark" /> |
 | **Welcome Screen** | **Welcome Screen** |
-| <img src="screenshots/swipe_light.png" width="300" alt="Swipe Screen Light" /> | <img src="screenshots/swipe_dark.png" width="300" alt="Swipe Screen Dark" /> |
+| <img src="screenshot/swipe_light.png" width="300" alt="Swipe Screen Light" /> | <img src="screenshot/swipe_dark.png" width="300" alt="Swipe Screen Dark" /> |
 | **Swipe Interface** | **Swipe Interface** |
-| <img src="screenshots/liked_light.png" width="300" alt="Liked Screen Light" /> | <img src="screenshots/liked_dark.png" width="300" alt="Liked Screen Dark" /> |
+| <img src="screenshot/liked_light.png" width="300" alt="Liked Screen Light" /> | <img src="screenshot/liked_dark.png" width="300" alt="Liked Screen Dark" /> |
 | **Favorites Collection** | **Favorites Collection** |
 
-> **Note**: To update these screenshots, save your images in the `screenshots/` folder with the filenames specified above.
+> **Note**: To update these screenshots, save your images in the `screenshot/` folder with the filenames specified above.
 
 ## �🛠 Tech Stack
 
